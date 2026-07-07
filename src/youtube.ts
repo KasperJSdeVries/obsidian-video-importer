@@ -1,22 +1,18 @@
-import Innertube from "youtubei.js/agnostic";
+import Innertube from "youtubei.js";
 import { obsidianFetch } from "./obsidian_fetch";
 
 interface Video {
 	title: string;
 	channel_name: string;
 	date: string;
+	video_url: string;
 	thumbnail_url: string;
 };
 
-export async function searchYoutube(input: string): Promise<Video> {
+export async function searchYouTube(videoId: string): Promise<Video> {
 	const yt = await Innertube.create({ fetch: obsidianFetch })
 
-	const video_id = getYouTubeVideoId(input);
-	if (!video_id) {
-		throw new Error("Invalid input");
-	}
-
-	const video = await yt.getInfo(video_id);
+	const video = await yt.getInfo(videoId);
 
 	const title = video.basic_info.title || "";
 
@@ -24,17 +20,20 @@ export async function searchYoutube(input: string): Promise<Video> {
 
 	const date = video.primary_info?.published.text || "";
 
+	const video_url = `https://www.youtube.com/watch?v=${videoId}`
+
 	const thumbnail_url = video.basic_info.thumbnail?.first()?.url || "";
 
 	return {
 		title,
 		channel_name,
 		date,
+		video_url,
 		thumbnail_url,
 	}
 }
 
-function getYouTubeVideoId(input: string): string | null {
+export function extractYouTubeVideoId(input: string): string | null {
 	const trimmed = input.trim();
 	if (!trimmed)
 		return null;

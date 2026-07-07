@@ -10,6 +10,8 @@
 		"noUncheckedIndexedAccess": true,
 		"moduleResolution": "node",
 		"isolatedModules": true,
+		"strictNullChecks": true,
+		"verbatimModuleSyntax": true,
 		"skipLibCheck": true,
 		"forceConsistentCasingInFileNames": true,
 		"allowSyntheticDefaultImports": true,

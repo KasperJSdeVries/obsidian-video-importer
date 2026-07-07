@@ -1,4 +1,4 @@
-import { requestUrl, RequestUrlParam } from "obsidian";
+import { requestUrl, type RequestUrlParam } from "obsidian";
 
 /**
  * A drop-in replacement for the web `fetch()` API that uses Obsidian's

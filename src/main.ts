@@ -3,13 +3,13 @@ import {
 } from 'obsidian';
 import {
 	DEFAULT_SETTINGS,
-	VideoImporterSettings,
-	VideoImporterSettingTab,
+	type VideoImporterPluginSettings,
+	VideoImporterPluginSettingTab,
 } from './settings';
 import { ImportModal } from './import_modal.svelte';
 
 export default class VideoImporterPlugin extends Plugin {
-	settings!: VideoImporterSettings;
+	settings!: VideoImporterPluginSettings;
 
 	async onload() {
 		await this.loadSettings();
@@ -22,7 +22,7 @@ export default class VideoImporterPlugin extends Plugin {
 			},
 		});
 
-		this.addSettingTab(new VideoImporterSettingTab(this.app, this));
+		this.addSettingTab(new VideoImporterPluginSettingTab(this.app, this));
 	}
 
 	onunload() { }

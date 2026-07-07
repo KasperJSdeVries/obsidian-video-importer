@@ -1,22 +1,20 @@
-import { App, Notice, PluginSettingTab, Setting, normalizePath, requestUrl } from 'obsidian';
+import { App, Notice, PluginSettingTab, Setting, normalizePath } from 'obsidian';
 import { DEFAULT_TEMPLATE } from './default_template';
 import VideoImporterPlugin from './main';
-import { Innertube, UniversalCache } from 'youtubei.js';
-import { obsidianFetch } from './obsidian_fetch';
 
-export interface VideoImporterSettings {
+export interface VideoImporterPluginSettings {
 	videoFolder: string;
 	noteFolder: string;
 	templateFilePath: string;
 }
 
-export const DEFAULT_SETTINGS: VideoImporterSettings = {
+export const DEFAULT_SETTINGS: VideoImporterPluginSettings = {
 	videoFolder: "Assets",
 	noteFolder: "",
 	templateFilePath: "",
 };
 
-export class VideoImporterSettingTab extends PluginSettingTab {
+export class VideoImporterPluginSettingTab extends PluginSettingTab {
 	plugin: VideoImporterPlugin;
 
 	constructor(app: App, plugin: VideoImporterPlugin) {
@@ -30,7 +28,7 @@ export class VideoImporterSettingTab extends PluginSettingTab {
 		containerEl.empty();
 
 		new Setting(containerEl)
-			.setName('Video Folder')
+			.setName('Video folder')
 			.setDesc("Folder to save imported videos")
 			.addText((text) =>
 				text
@@ -43,7 +41,7 @@ export class VideoImporterSettingTab extends PluginSettingTab {
 			);
 
 		new Setting(containerEl)
-			.setName('Notes Folder')
+			.setName('Notes folder')
 			.setDesc("Folder to save auto-generated notes for imported videos")
 			.addText((text) =>
 				text
@@ -56,7 +54,7 @@ export class VideoImporterSettingTab extends PluginSettingTab {
 			);
 
 		new Setting(containerEl)
-			.setName('Custom Template File')
+			.setName('Custom template file')
 			.setDesc("Path to a custom template file (relative to vault root or absolute path), leave empty to use the default template.")
 			.addText((text) =>
 				text
@@ -108,7 +106,7 @@ export class VideoImporterSettingTab extends PluginSettingTab {
 			new Notice(`Template file created: ${templatePath}`);
 
 
-		} catch (error) {
+		} catch (error: any) {
 			new Notice(`Failed to create template file: ${error.message}`);
 		}
 	}
